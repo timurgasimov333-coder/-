@@ -1,0 +1,37 @@
+import colorama
+import inspect
+
+# Инициализация colorama (обязательно для Windows)
+colorama.init(autoreset=True)
+
+print("=== Общая информация о модуле ===")
+print("Тип объекта:", type(colorama))
+print("Файл модуля:", colorama.__file__)
+print("Количество атрибутов:", len(dir(colorama)))
+
+print("\n=== Основные атрибуты ===")
+important_attrs = [
+    "Fore",
+    "Back",
+    "Style",
+    "init",
+    "deinit",
+    "reinit",
+    "just_fix_windows_console"
+]
+
+for attr in important_attrs:
+    obj = getattr(colorama, attr)
+    print(f"\nИмя: {attr}")
+    print("Тип:", type(obj))
+    print("Описание:", inspect.getdoc(obj))
+
+print("\n=== Демонстрация работы ===")
+
+from colorama import Fore, Back, Style
+
+print(Fore.RED + "Красный текст")
+print(Fore.GREEN + "Зелёный текст")
+print(Back.YELLOW + "Жёлтый фон")
+print(Style.BRIGHT + "Яркий стиль")
+print(Style.RESET_ALL + "Сброс стилей")
